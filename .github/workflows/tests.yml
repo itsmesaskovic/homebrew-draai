@@ -7,6 +7,7 @@ on:
 jobs:
   formula:
     runs-on: macos-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - name: Tap this checkout
@@ -19,9 +20,10 @@ jobs:
       - run: brew install --without-ffmpeg itsmesaskovic/draai/draai
       - run: brew test itsmesaskovic/draai/draai
       - name: Service starts and serves the control panel
+        timeout-minutes: 3
         run: |
           brew services start draai
-          for _ in $(seq 1 20); do curl -fsS http://localhost:8765/api/state && break; sleep 1; done | grep '"install": "homebrew"'
+          for _ in $(seq 1 20); do curl -fsS --max-time 5 http://localhost:8765/api/state && break; sleep 1; done | grep '"install": "homebrew"'
           brew services stop draai
 
   bottle:
