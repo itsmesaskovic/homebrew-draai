@@ -5,6 +5,11 @@ class Draai < Formula
   sha256 "c4bab7963bd0d6f179ca0fd874e911efe4e4507ad67d8a4b8cea5a5aac73c83e"
   license "MIT"
 
+  bottle do
+    root_url "https://github.com/itsmesaskovic/homebrew-draai/releases/download/draai-2.9.3"
+    sha256 cellar: :any_skip_relocation, all: "e25ed8323584ff1a1dc6d037a2ff7189a847ea0fa110a633d2077a05528139c9"
+  end
+
   depends_on "python@3.14"
   depends_on "ffmpeg" => :recommended
 
