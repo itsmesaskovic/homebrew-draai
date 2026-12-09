@@ -1,14 +1,9 @@
 class Draai < Formula
   desc "Play your local music on Sonos, IKEA Symfonisk and Chromecast speakers"
   homepage "https://github.com/itsmesaskovic/draai"
-  url "https://github.com/itsmesaskovic/draai/releases/download/v2.9.6/draai.pyz"
-  sha256 "9a475a49b318c60d2465b3980088dbf01f67b5fd6f590d81309a631706af1c5a"
+  url "https://github.com/itsmesaskovic/draai/releases/download/v2.9.7/draai.pyz"
+  sha256 "0303d46dc731f1f1f4056e1f0d2d7b3218fbb730f0b3e9ccb35fda21fa95a151"
   license "MIT"
-
-  bottle do
-    root_url "https://github.com/itsmesaskovic/homebrew-draai/releases/download/draai-2.9.6"
-    sha256 cellar: :any_skip_relocation, all: "ce05e74448fdd53858c476923961a4f1f4a8f1fd5fbdf23afa5a4952dddcb16e"
-  end
 
   depends_on "python@3.14"
   depends_on "ffmpeg" => :recommended
