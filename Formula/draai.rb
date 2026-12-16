@@ -42,6 +42,9 @@ class Draai < Formula
   service do
     run [opt_bin/"draai", "--headless"]
     keep_alive true
+    # Without a ProcessType launchd throttles the agent's CPU and I/O,
+    # and music stutters whenever the Mac is busy.
+    process_type :interactive
     working_dir var
     log_path var/"log/draai.log"
     error_log_path var/"log/draai.log"
